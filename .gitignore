@@ -1,0 +1,29 @@
+# --- Secrets: only SOPS-encrypted files belong in this repo ---
+
+# age private keys (the key lives in ~/.config/sops/age/keys.txt and in the password manager)
+keys.txt
+*.agekey
+*.age
+
+# plaintext working copies of encrypted files: name them with a ".dec." infix
+# (e.g. app.dec.ini) so they can never be committed by accident
+*.dec.*
+*.decrypted*
+
+# local environment files
+.env
+.env.*
+!.env.example
+
+# Claude Code: "Don't ask again" stores approved commands, tokens included,
+# in .claude/settings.local.json
+.claude/
+
+# --- OS and editor clutter ---
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*~
+.vscode/
+.idea/
