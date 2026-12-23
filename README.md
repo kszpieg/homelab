@@ -53,3 +53,7 @@ then tear it down and rebuild it from code.
 - [ ] Reverse proxy with wildcard certificates
 - [ ] Blog served from the lab, with a failover copy outside the house
 - [ ] Rebuild everything above with OpenTofu and Ansible
+
+## License
+
+[MIT](LICENSE)
