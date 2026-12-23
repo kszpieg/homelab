@@ -126,6 +126,47 @@ gitea generate secret SECRET_KEY
 - Token: fine-grained, this repository only, Contents and Workflows read/write.
 - The mirror force-pushes. Anything committed on GitHub disappears.
 
+## Backup, upgrade and restore
+
+Take a backup before every upgrade: a newer version may migrate the database on first start, and
+the only way back is to restore.
+
+1. Download and verify the new binary while Gitea is still running.
+2. Stop Gitea and dump everything as `git`. The archive contains `app.ini` in plaintext, so keep
+   it in a directory only `git` can read, outside `/var/lib/gitea/data` (the dump packs that
+   whole directory, older archives included):
+
+   ```bash
+   sudo install -d -o git -g git -m 700 /var/backups/gitea
+   sudo systemctl stop gitea
+   sudo -H -u git GITEA_WORK_DIR=/var/lib/gitea /usr/local/bin/gitea dump \
+     -c /etc/gitea/app.ini --file /var/backups/gitea/gitea-<version>.zip
+   sudo unzip -tq /var/backups/gitea/gitea-<version>.zip
+   ```
+
+3. Replace the binary with `sudo install -o root -g root -m 755`, start Gitea and check the log.
+
+**Test the restore** by running the archive as a second instance next to the real one: unpack it,
+move `repos/` to `data/gitea-repositories/`, point every path in its `app.ini` to the new
+directory, then set:
+
+```ini
+[server]
+HTTP_ADDR = 127.0.0.1
+HTTP_PORT = 3001
+ROOT_URL = http://localhost:3001/
+SSH_CREATE_AUTHORIZED_KEYS_FILE = false
+
+[mirror]
+ENABLED = false
+```
+
+The last two settings protect the real instance. When Gitea starts with a different `app.ini`
+than before, it rewrites `~git/.ssh/authorized_keys` to use that file, so pushes would land in
+the copy. An active mirror could overwrite GitHub with old state.
+
+The restore works if signing in and cloning a repository from port 3001 both succeed.
+
 ## Verification
 
 | Test | Expected |

@@ -49,7 +49,7 @@ then tear it down and rebuild it from code.
 
 - [x] VLANs for services and a DMZ
 - [x] Guest templates: Debian 13 for LXC and VMs (cloud-init)
-- [ ] Gitea with a push mirror to GitHub — running, being wrapped up
+- [x] Gitea with a push mirror to GitHub, including a tested restore from backup
 - [ ] Reverse proxy with wildcard certificates
 - [ ] Blog served from the lab, with a failover copy outside the house
 - [ ] Rebuild everything above with OpenTofu and Ansible
